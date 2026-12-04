@@ -3,159 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evaluasi Bahasa Indonesia — Membaca, Memahami, Tanda Baca</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Petualangan Aksara — Game Interaktif Bahasa Indonesia</title>
+  <link rel="stylesheet" href="game.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
+  <div class="game-shell">
+    <header class="navbar">
       <div class="brand">
-        <span class="brand-badge">BI</span>
+        <div class="brand-logo" aria-hidden="true">PA</div>
         <div>
-          <h1>Evaluasi Bahasa Indonesia</h1>
-          <p class="subtitle">Tema: Membaca • Memahami • Tanda Baca</p>
+          <h1>Petualangan Aksara</h1>
+          <p class="tagline">Game Interaktif Bahasa Indonesia • Membaca • Memahami • Tanda Baca</p>
         </div>
       </div>
-      <div class="topbar-actions" id="quizStatusBar" hidden>
-        <span class="pill" id="timerDisplay">00:00</span>
-        <span class="pill pill-accent" id="progressDisplay">0 / 30 Terjawab</span>
+
+      <div class="nav-controls">
+        <button type="button" id="soundToggleBtn" class="chip-btn" title="Aktifkan/Matikan Efek Suara">
+          🔊 Suara: Aktif
+        </button>
+        <a href="evaluasi.html" class="chip-btn chip-link">📝 Mode Evaluasi</a>
       </div>
     </header>
 
-    <!-- Layar Beranda / Pilih Mode -->
-    <main class="container">
-      <section id="homeScreen" class="card hero-card">
-        <div class="hero-header">
-          <span class="tag">Paket Soal Evaluasi Lengkap</span>
-          <h2>Uji Kemampuan Membaca, Memahami Teks, dan Penggunaan Tanda Baca</h2>
-          <p>
-            Pilih paket soal Pilihan Ganda di bawah ini untuk memulai evaluasi interaktif dengan penilaian otomatis dan pembahasan lengkap, atau buka tab Latihan Uraian untuk berlatih soal esai.
-          </p>
-        </div>
-
-        <div class="mode-tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="pgTab">Pilihan Ganda (30 Soal)</button>
-          <button type="button" class="tab-btn" data-tab="uraianTab">Latihan Uraian (9 Soal)</button>
-        </div>
-
-        <div id="pgTab" class="tab-panel active">
-          <div class="student-form">
-            <div class="field">
-              <label for="studentName">Nama Peserta (Opsional)</label>
-              <input type="text" id="studentName" placeholder="Contoh: Siti Rahma" maxlength="60" />
-            </div>
-            <div class="field">
-              <label for="studentClass">Kelas (Opsional)</label>
-              <input type="text" id="studentClass" placeholder="Contoh: VI A / VII B" maxlength="30" />
-            </div>
+    <main class="main-wrap">
+      <!-- LAYAR LOBBY / PILIH DUNIA -->
+      <section id="lobbyScreen" class="panel lobby-panel">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="pill-badge">Game Edukasi Bahasa Indonesia</span>
+            <h2>Asah Kemampuan Membaca, Memahami Teks, dan Tanda Baca Sambil Bermain!</h2>
+            <p>
+              Pilih <strong>Mode Petualangan</strong> untuk menaklukkan 3 dunia secara beruntun, atau berlatih khusus di salah satu dunia. Kumpulkan <strong>Combo</strong>, jaga <strong>3 Nyawa</strong>, dan raih gelar <em>Maestro Aksara</em>!
+            </p>
           </div>
-
-          <div class="theme-grid">
-            <button type="button" class="theme-card theme-all" data-theme="semua">
-              <span class="theme-count">30 Soal</span>
-              <h3>Semua Tema Lengkap</h3>
-              <p>Gabungan Tema Membaca, Memahami, dan Tanda Baca secara berurutan.</p>
-              <span class="start-cta">Mulai Evaluasi &rarr;</span>
-            </button>
-
-            <button type="button" class="theme-card" data-theme="Membaca">
-              <span class="theme-count">10 Soal</span>
-              <h3>Tema 1: Membaca</h3>
-              <p>Ide pokok, kalimat utama, teks deskripsi, <em>skimming</em>, <em>scanning</em>, dan membaca nyaring.</p>
-              <span class="start-cta">Kerjakan Tema 1 &rarr;</span>
-            </button>
-
-            <button type="button" class="theme-card" data-theme="Memahami">
-              <span class="theme-count">10 Soal</span>
-              <h3>Tema 2: Memahami</h3>
-              <p>Tokoh &amp; watak, amanat, sebab-akibat, ADIKSIMBA, simpulan, fakta &amp; opini, serta ungkapan.</p>
-              <span class="start-cta">Kerjakan Tema 2 &rarr;</span>
-            </button>
-
-            <button type="button" class="theme-card" data-theme="Tanda Baca">
-              <span class="theme-count">10 Soal</span>
-              <h3>Tema 3: Tanda Baca</h3>
-              <p>Tanda titik, koma, tanya, seru, petik, titik dua, tanda hubung, serta EYD V.</p>
-              <span class="start-cta">Kerjakan Tema 3 &rarr;</span>
-            </button>
+          <div class="player-box">
+            <label for="playerNameInput">Nama Pemain</label>
+            <input type="text" id="playerNameInput" placeholder="Tulis namamu..." maxlength="28" />
+            <p class="helper-note">Skor terbaikmu akan tersimpan di papan peringkat perangkat ini.</p>
           </div>
         </div>
 
-        <div id="uraianTab" class="tab-panel" hidden>
-          <p class="uraian-intro">
-            Gunakan daftar soal uraian berikut untuk latihan tertulis. Klik tombol <strong>Lihat Pedoman Jawaban</strong> pada masing-masing nomor untuk memeriksa jawabanmu.
-          </p>
-          <div id="uraianList" class="uraian-list"></div>
+        <div class="world-grid">
+          <button type="button" class="world-card world-adventure" data-mode="petualangan">
+            <div class="world-top">
+              <span class="world-icon">🏆</span>
+              <span class="world-badge">12 Level Campuran</span>
+            </div>
+            <h3>Petualangan Lengkap</h3>
+            <p>Gabungan 3 dunia: sorot kalimat utama, detektif scanning, sortir fakta/opini, hingga bengkel tanda baca!</p>
+            <span class="play-btn">Mulai Petualangan &rarr;</span>
+          </button>
+
+          <button type="button" class="world-card world-read" data-mode="Membaca">
+            <div class="world-top">
+              <span class="world-icon">📖</span>
+              <span class="world-badge">6 Level</span>
+            </div>
+            <h3>Dunia 1: Membaca</h3>
+            <p>Klik kalimat utama langsung di paragraf, berburu kata kunci (<em>scanning</em>), dan kenali teknik membaca.</p>
+            <span class="play-btn">Mainkan Dunia Membaca &rarr;</span>
+          </button>
+
+          <button type="button" class="world-card world-understand" data-mode="Memahami">
+            <div class="world-top">
+              <span class="world-icon">🧠</span>
+              <span class="world-badge">6 Level</span>
+            </div>
+            <h3>Dunia 2: Memahami</h3>
+            <p>Sortir cepat Fakta vs Opini, ungkap watak tokoh, amanat cerita, ADIKSIMBA, dan makna ungkapan.</p>
+            <span class="play-btn">Mainkan Dunia Memahami &rarr;</span>
+          </button>
+
+          <button type="button" class="world-card world-punct" data-mode="Tanda Baca">
+            <div class="world-top">
+              <span class="world-icon">✍️</span>
+              <span class="world-badge">6 Level</span>
+            </div>
+            <h3>Dunia 3: Tanda Baca</h3>
+            <p>Pasang chip tanda baca ke kotak kalimat yang hilang dan temukan kesalahan ejaan EYD V!</p>
+            <span class="play-btn">Mainkan Dunia Tanda Baca &rarr;</span>
+          </button>
+        </div>
+
+        <div class="how-to-play">
+          <h3>Mekanik Permainan</h3>
+          <div class="mechanics-row">
+            <div class="mech-item">
+              <strong>🎯 6 Jenis Tantangan</strong>
+              <span>Klik kalimat, cari kata, sortir kartu, pasang tanda baca, detektif salah, &amp; kartu kuis.</span>
+            </div>
+            <div class="mech-item">
+              <strong>🔥 Sistem Combo &amp; Bonus Cepat</strong>
+              <span>Jawab benar beruntun untuk melipatgandakan kombo dan dapatkan bonus kecepatan!</span>
+            </div>
+            <div class="mech-item">
+              <strong>❤️ 3 Nyawa &amp; Pembahasan</strong>
+              <span>Setiap jawaban langsung diberi umpan balik dan penjelasan agar makin paham.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="leaderboard-box" id="lobbyLeaderboardBox">
+          <div class="lb-header">
+            <h3>🏅 Papan Skor Tertinggi (Lokal)</h3>
+            <button type="button" id="clearLeaderboardBtn" class="text-btn">Reset Skor</button>
+          </div>
+          <div id="lobbyLeaderboardList" class="lb-list"></div>
         </div>
       </section>
 
-      <!-- Layar Kuis Aktif -->
-      <section id="quizScreen" class="quiz-layout" hidden>
-        <div class="card question-card">
-          <div class="question-meta">
-            <span class="badge" id="questionThemeBadge">Membaca</span>
-            <span class="question-number" id="questionNumberLabel">Soal 1 dari 30</span>
+      <!-- LAYAR BERMAIN -->
+      <section id="playScreen" class="panel play-panel" hidden>
+        <div class="hud-bar">
+          <div class="hud-left">
+            <span class="hud-pill hud-theme" id="hudTheme">Membaca</span>
+            <span class="hud-pill" id="hudLevel">Level 1 / 6</span>
           </div>
-
-          <div id="passageBox" class="passage-box" hidden>
-            <div class="passage-title" id="passageTitle"></div>
-            <div class="passage-body" id="passageBody"></div>
-          </div>
-
-          <h2 class="question-text" id="questionText"></h2>
-
-          <div class="options-list" id="optionsList"></div>
-
-          <div class="question-footer">
-            <button type="button" class="btn btn-secondary" id="prevBtn">&larr; Sebelumnya</button>
-            <div class="footer-right">
-              <button type="button" class="btn btn-secondary" id="nextBtn">Berikutnya &rarr;</button>
-              <button type="button" class="btn btn-primary" id="finishBtn">Selesai &amp; Nilai</button>
-            </div>
+          <div class="hud-stats">
+            <span class="hud-pill hud-lives" id="hudLives" title="Sisa Nyawa">❤️❤️❤️</span>
+            <span class="hud-pill hud-combo" id="hudCombo">🔥 Combo x0</span>
+            <span class="hud-pill hud-score" id="hudScore">⭐ 0</span>
           </div>
         </div>
 
-        <aside class="card navigator-card">
-          <h3>Navigasi Soal</h3>
-          <div class="nav-legend">
-            <span><i class="dot dot-current"></i> Aktif</span>
-            <span><i class="dot dot-answered"></i> Terjawab</span>
-            <span><i class="dot dot-empty"></i> Belum</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="speed-bonus-row">
+          <span id="mechanicTag" class="mechanic-tag">Misi Interaktif</span>
+          <span id="speedBonusLabel" class="speed-label">⚡ Bonus Kecepatan: +50</span>
+        </div>
+
+        <h2 id="promptTitle" class="prompt-title"></h2>
+        <p id="promptSubtitle" class="prompt-subtitle"></p>
+
+        <!-- Area Bacaan Opsional -->
+        <div id="storyBox" class="story-box" hidden>
+          <div id="storyTitle" class="story-title"></div>
+          <div id="storyBody" class="story-body"></div>
+        </div>
+
+        <!-- Area Mekanik Dinamis -->
+        <div id="stageArea" class="stage-area"></div>
+
+        <!-- Panel Umpan Balik Setelah Menjawab -->
+        <div id="feedbackBox" class="feedback-box" hidden>
+          <div class="feedback-head">
+            <strong id="feedbackStatus"></strong>
+            <span id="feedbackPoints" class="feedback-pts"></span>
           </div>
-          <div class="nav-grid" id="navGrid"></div>
-          <button type="button" class="btn btn-outline btn-full" id="exitQuizBtn">Kembali ke Beranda</button>
-        </aside>
+          <p id="feedbackExplain"></p>
+          <button type="button" id="nextLevelBtn" class="action-btn action-primary">Lanjut Level Berikutnya &rarr;</button>
+        </div>
+
+        <div class="play-footer">
+          <button type="button" id="quitGameBtn" class="text-btn">&larr; Keluar ke Menu Utama</button>
+        </div>
       </section>
 
-      <!-- Layar Hasil -->
-      <section id="resultScreen" class="card result-card" hidden>
-        <div class="result-header">
-          <div>
-            <span class="tag">Hasil Evaluasi</span>
-            <h2 id="resultIdentity">Peserta Evaluasi</h2>
-            <p id="resultMeta" class="subtitle"></p>
+      <!-- LAYAR HASIL AKHIR -->
+      <section id="summaryScreen" class="panel summary-panel" hidden>
+        <div class="summary-hero">
+          <div id="summaryStars" class="stars-row">⭐⭐⭐</div>
+          <h2 id="summaryHeadline">Misi Selesai!</h2>
+          <p id="summaryPlayerLine" class="summary-sub"></p>
+          <div class="rank-badge" id="summaryRank">Maestro Aksara</div>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span>Total Skor</span>
+            <strong id="sumScore">0</strong>
           </div>
-          <div class="score-circle">
-            <span class="score-value" id="finalScore">0</span>
-            <span class="score-label">Nilai Akhir</span>
+          <div class="stat-card">
+            <span>Akurasi</span>
+            <strong id="sumAccuracy">0%</strong>
+          </div>
+          <div class="stat-card">
+            <span>Combo Tertinggi</span>
+            <strong id="sumMaxCombo">0x</strong>
+          </div>
+          <div class="stat-card">
+            <span>Sisa Nyawa</span>
+            <strong id="sumLives">3</strong>
           </div>
         </div>
 
-        <div class="result-summary-grid" id="themeBreakdown"></div>
-
-        <div class="result-actions">
-          <button type="button" class="btn btn-primary" id="retryBtn">Ulangi Paket Ini</button>
-          <button type="button" class="btn btn-secondary" id="backHomeBtn">Pilih Tema Lain</button>
+        <div class="summary-actions">
+          <button type="button" id="playAgainBtn" class="action-btn action-primary">🔄 Main Lagi</button>
+          <button type="button" id="backLobbyBtn" class="action-btn action-secondary">🏠 Pilih Dunia Lain</button>
         </div>
 
-        <div class="review-section">
-          <h3>Pembahasan Setiap Soal</h3>
-          <div id="reviewList" class="review-list"></div>
+        <div class="recap-section">
+          <h3>Catatan Belajar Ronde Ini</h3>
+          <div id="recapList" class="recap-list"></div>
         </div>
       </section>
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
